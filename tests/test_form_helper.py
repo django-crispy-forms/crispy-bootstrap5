@@ -4,6 +4,8 @@ import pytest
 from crispy_forms.bootstrap import (
     AppendedText,
     FieldWithButtons,
+    InlineCheckboxes,
+    InlineRadios,
     PrependedAppendedText,
     PrependedText,
     StrictButton,
