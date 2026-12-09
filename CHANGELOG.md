@@ -2,6 +2,7 @@
 
 ## Next Release (TBC)
 * Added support for Python 3.15.
+* Fixed `InlineRadios` and `InlineCheckboxes` ignoring `form_show_labels = False` on the form helper.
 
 ## 2026.9 (2026-09-02)
 * Confirmed support for Django 6.1.

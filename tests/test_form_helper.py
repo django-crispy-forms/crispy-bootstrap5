@@ -4,6 +4,8 @@ import pytest
 from crispy_forms.bootstrap import (
     AppendedText,
     FieldWithButtons,
+    InlineCheckboxes,
+    InlineRadios,
     PrependedAppendedText,
     PrependedText,
     StrictButton,
@@ -19,7 +21,13 @@ from django.template import Context, Template
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from .forms import SampleForm, SampleForm7, SampleForm8, SampleFormWithMedia
+from .forms import (
+    CheckboxesSampleForm,
+    SampleForm,
+    SampleForm7,
+    SampleForm8,
+    SampleFormWithMedia,
+)
 
 
 def test_inputs():
@@ -552,6 +560,25 @@ def test_form_show_labels():
 
     html = render_crispy_form(form)
     assert html.count("<label") == 0
+
+
+def test_form_show_labels_inline_radios_and_checkboxes():
+    form = CheckboxesSampleForm()
+    form.helper = FormHelper()
+    form.helper.layout = Layout(
+        InlineRadios("inline_radios"), InlineCheckboxes("checkboxes")
+    )
+
+    html = render_crispy_form(form)
+    assert html.count("<legend") == 2
+    assert html.count("<fieldset") == 2
+
+    form.helper.form_show_labels = False
+
+    html = render_crispy_form(form)
+    assert "<legend" not in html
+    assert "<fieldset" not in html
+    assert html.count("form-check-inline") == 5
 
 
 def test_label_class_and_field_class_bs5():
