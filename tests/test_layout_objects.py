@@ -581,6 +581,35 @@ class TestBootstrapLayoutObjects:
         )
         assert parse_form(form) == parse_expected("test_floating_field_failing.html")
 
+    def test_float_field_preserves_custom_placeholder(self):
+        form = SampleForm()
+        form.fields["first_name"].widget.attrs["placeholder"] = "Custom hint"
+        form.helper = FormHelper()
+        form.helper.layout = Layout(FloatingField("first_name"))
+        html = str(parse_form(form))
+        assert 'placeholder="Custom hint"' in html
+        assert "first_name" in html and 'placeholder="first_name"' not in html
+
+        form_layout_attr = SampleForm()
+        form_layout_attr.helper = FormHelper()
+        form_layout_attr.helper.layout = Layout(
+            FloatingField("first_name", placeholder="Layout hint")
+        )
+        html_layout_attr = str(parse_form(form_layout_attr))
+        assert 'placeholder="Layout hint"' in html_layout_attr
+
+        form_invalid = InputsForm({})
+        form_invalid.fields["text_area"].widget.attrs["placeholder"] = "Enter text"
+        form_invalid.fields["select_input"].widget.attrs["placeholder"] = "Pick one"
+        form_invalid.helper = FormHelper()
+        form_invalid.helper.layout = Layout(
+            FloatingField("text_area"),
+            FloatingField("select_input"),
+        )
+        html_invalid = str(parse_form(form_invalid))
+        assert 'placeholder="Enter text"' in html_invalid
+        assert 'placeholder="Pick one"' in html_invalid
+
     def test_grouped_checkboxes_radios(self):
         form = GroupedChoiceForm()
         form.helper = FormHelper()
