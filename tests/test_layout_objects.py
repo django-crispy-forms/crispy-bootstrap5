@@ -592,7 +592,9 @@ class TestBootstrapLayoutObjects:
         assert "label-class" not in html
         assert '<label for="id_text_area" class="ms-3">' in html
         assert '<label for="id_select_input" class="fw-bold">' in html
-        assert parse_form(form) == parse_expected("test_floating_field_label_class.html")
+        assert parse_form(form) == parse_expected(
+            "test_floating_field_label_class.html"
+        )
 
     def test_grouped_checkboxes_radios(self):
         form = GroupedChoiceForm()
