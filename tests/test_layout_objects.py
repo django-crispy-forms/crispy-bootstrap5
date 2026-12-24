@@ -672,3 +672,21 @@ class TestBootstrapLayoutObjects:
 
         expected_class = 'class="mb-3 row formactions-test-class "'
         assert expected_class in render_crispy_form(test_form)
+
+    def test_horizontal_label_and_legend_pt_0(self):
+        class HorizontalForm(forms.Form):
+            name = forms.CharField()
+            choice = forms.ChoiceField(
+                choices=[("a", "A"), ("b", "B")],
+                widget=forms.RadioSelect,
+            )
+
+        test_form = HorizontalForm()
+        test_form.helper = FormHelper()
+        test_form.helper.form_class = "form-horizontal"
+        test_form.helper.label_class = "col-lg-2"
+        test_form.helper.field_class = "col-lg-8"
+
+        html = render_crispy_form(test_form)
+        assert 'class="col-form-label col-lg-2 requiredField"' in html
+        assert 'class="col-form-label pt-0 col-lg-2 requiredField fs-6"' in html
