@@ -1,9 +1,33 @@
 from crispy_forms.bootstrap import Accordion
 from crispy_forms.layout import Field
+from crispy_forms.utils import TEMPLATE_PACK
 
 
 class FloatingField(Field):
     template = "bootstrap5/layout/floating_field.html"
+
+    def __init__(self, *fields, label_class=None, **kwargs):
+        self.label_class = label_class
+        super().__init__(*fields, **kwargs)
+
+    def render(
+        self,
+        form,
+        context,
+        template_pack=TEMPLATE_PACK,
+        extra_context=None,
+        **kwargs,
+    ):
+        extra_context = extra_context.copy() if extra_context is not None else {}
+        if self.label_class:
+            extra_context["label_class"] = self.label_class
+        return super().render(
+            form,
+            context,
+            template_pack=template_pack,
+            extra_context=extra_context,
+            **kwargs,
+        )
 
 
 class BS5Accordion(Accordion):
