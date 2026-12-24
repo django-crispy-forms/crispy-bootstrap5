@@ -581,6 +581,21 @@ class TestBootstrapLayoutObjects:
         )
         assert parse_form(form) == parse_expected("test_floating_field_failing.html")
 
+    def test_floating_field_label_class(self):
+        form = InputsForm()
+        form.helper = FormHelper()
+        form.helper.layout = Layout(
+            FloatingField("text_area", label_class="ms-3"),
+            FloatingField("select_input", label_class="fw-bold"),
+        )
+        html = render_crispy_form(form)
+        assert "label-class" not in html
+        assert '<label for="id_text_area" class="ms-3">' in html
+        assert '<label for="id_select_input" class="fw-bold">' in html
+        assert parse_form(form) == parse_expected(
+            "test_floating_field_label_class.html"
+        )
+
     def test_grouped_checkboxes_radios(self):
         form = GroupedChoiceForm()
         form.helper = FormHelper()
