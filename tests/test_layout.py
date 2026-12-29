@@ -565,6 +565,23 @@ def test_update_attributes_class():
     assert html.count(' class="hello hello2') == 1
 
 
+@pytest.mark.parametrize("widget_class", [forms.FileInput, forms.ClearableFileInput])
+def test_custom_file_widget(widget_class):
+    class CustomFileInput(widget_class):
+        template_name = "custom_file.html"
+
+    class UploadForm(forms.Form):
+        upload = forms.FileField(widget=CustomFileInput, help_text="Choose a document")
+
+    html = render_crispy_form(UploadForm({}))
+    assert 'data-custom-file="upload"' in html
+    assert html.count('type="file"') == 1
+    assert "form-control" in html
+    assert "is-invalid" in html
+    assert html.count("Choose a document") == 1
+    assert html.count("This field is required.") == 1
+
+
 def test_file_field():
     form = FileForm()
     form.helper = FormHelper()

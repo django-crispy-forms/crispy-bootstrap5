@@ -1,5 +1,13 @@
 {% load crispy_forms_field %}
 
+{% if field.field.widget.template_name != "django/forms/widgets/file.html" and field.field.widget.template_name != "django/forms/widgets/clearable_file_input.html" %}
+    {% if field.errors %}
+        {% crispy_field field "class" "form-control is-invalid" %}
+    {% else %}
+        {% crispy_field field "class" "form-control" %}
+    {% endif %}
+    {% include "bootstrap5/layout/help_text_and_errors.html" %}
+{% else %}
 {% for widget in field.subwidgets %}
 {% if widget.data.is_initial %}
 <div class="input-group mb-2">
@@ -24,3 +32,4 @@
     {% include 'bootstrap5/layout/help_text_and_errors.html' %}
 </div>
 {% endfor %}
+{% endif %}
